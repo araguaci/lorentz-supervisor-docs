@@ -5,7 +5,7 @@ site_description: >-
   Administração e gerenciamento de Call Center CTI
 # Repository
 repo_name: lorentz-orbitall
-# repo_url: https://github.com/megatronix-lorentz/supervisor3cx/
+repo_url: https://github.com/megatronix-lorentz/supervisor3cx/
 
 # Configuration
 theme:
