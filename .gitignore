@@ -1,0 +1,5 @@
+site/
+./mkdocs-bkp.yml
+*.rar
+.vercel
+.history

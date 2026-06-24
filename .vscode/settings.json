@@ -1,0 +1,23 @@
+{
+  "workbench.colorCustomizations": {
+    "activityBar.background": "#4a0134", // Changes the Activity Bar background color
+    "sideBar.background": "#25001a", // Changes the Side Bar background color
+    "statusBar.background": "#4a0134", // Changes the Status Bar background color
+    "titleBar.activeBackground": "#4a0134", // Changes the Title Bar background when active
+    "tree.tableOddRowsBackground": "#4a0134",
+    "activityBarTop.background": "#4a0134",
+    "editorGroupHeader.tabsBackground": "#4a0134",
+    "tab.activeBackground": "#0c285c"
+  },
+  "editor.spellCheck": false,
+  "prettier.enable": false,
+  "[languageId]": {
+    "editor.spellCheck": false
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": null
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": null
+  }
+}

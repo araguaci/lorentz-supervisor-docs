@@ -1,0 +1,251 @@
+site_name: Lorentz Orbitall
+site_author: Araguaci
+copyright: Copyright &copy; 2019-2026 Megatronix
+site_description: >-
+  Administração e gerenciamento de Call Center CTI
+# Repository
+repo_name: lorentz-orbitall
+# repo_url: https://github.com/megatronix-lorentz/supervisor3cx/
+
+# Configuration
+theme:
+  name: material # mkdocs 
+  custom_dir: overrides
+  #custom_dir: material/overrides  
+  logo: lorentz.png
+  features:
+    # - announce.dismiss
+    - content.code.annotate
+    # - content.tabs.link
+    - content.tooltips
+    - content.code.copy 
+    # - header.autohide
+    - navigation.expand
+    - navigation.indexes
+    - navigation.footer
+    # - navigation.instant
+    # - navigation.prune
+    - navigation.sections
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+    - navigation.tracking
+    - search.highlight
+    - search.share
+    - search.suggest
+    - toc.follow
+    # - content.action.edit
+    # - toc.integrate
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  font:
+    text: Roboto
+    code: Roboto Mono
+  favicon: images/favicon.ico
+  icon:
+    logo: logo
+    edit: material/pencil
+    view: material/eye
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.magiclink:
+      normalize_issue_symbols: true
+      repo_url_shorthand: true
+      user: squidfunk
+      repo: mkdocs-material
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.snippets:
+      auto_append:
+        - includes/mkdocs.md
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+      combine_header_slug: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+  - pymdownx.emoji:
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+
+extra_css:
+  - assets/style.css
+  - assets/palette.css
+extra_javascript:
+  - assets/style.js
+
+extra: # Footer 
+  social:
+    - icon: fontawesome/brands/adn
+      link: https://orbitall.net.br/
+    - icon: fontawesome/brands/facebook
+      link: https://www.facebook.com/nps.mega
+    - icon: fontawesome/brands/instagram
+      link: https://www.instagram.com/megatronixoficial/
+#    - icon: fontawesome/brands/twitter
+#      link: https://twitter.com/araguaci
+#    - icon: fontawesome/brands/github
+#      link: https://github.com/araguaci
+
+plugins:
+  - glightbox
+  - minify:
+      minify_html: true
+  #- git-revision-date-localized:
+  #    enable_creation_date: true
+  #    type: datetime 
+  - search:
+      lang: pt
+#  - pdf-export:
+#        verbose: true
+#        media_type: print 
+#        combined: true
+#        theme_handler_path: theme-handler/cinder.py
+
+nav:
+  - 'Boas Vindas': index.md
+  - 'Início': home.md
+  - 'Administração':
+    - 'Administração': administracao/index.md
+    - 'Configurações': administracao/configuracoes.md
+    - 'Funcionário': administracao/funcionario.md
+    - 'Grupo': administracao/grupo.md
+    - 'Manutenção': administracao/manutencao.md
+    - 'Serviço': administracao/servico.md
+    - 'User Levels': administracao/userlevels.md
+    - 'Call Center':
+      - 'Agentes': administracao/call-center/agentes.md
+      - 'Auditoria': administracao/call-center/auditoria.md
+      - 'Fluxo': administracao/call-center/fluxo.md
+      - 'Fone Bloqueio': administracao/call-center/fone-bloqueio.md
+      - 'Grupo Ramal': administracao/call-center/gruporamal.md
+      - 'Motivo Gravação': administracao/call-center/motivogravacao.md
+      - 'Motivo Pausa Produtiva': administracao/call-center/motivopausaprodutiva.md
+      - 'Operadoras': administracao/call-center/operadoras.md
+      - 'Qualificação': administracao/call-center/qualificacao.md
+      - 'Qualificação Tag': administracao/call-center/qualificacao-tag.md
+      - 'Ramal': administracao/call-center/ramal.md
+      - 'Script': administracao/call-center/script.md
+    - 'Estrutura Funcional':
+      - 'Cargo': administracao/estrutura-funcional/cargo.md
+      - 'Setor Empresa': administracao/estrutura-funcional/setorempresa.md
+    - 'Permissões':
+      - 'Permissões': administracao/permissoes/index.md
+      - 'Ativo': administracao/permissoes/ativo.md
+      - 'Chat': administracao/permissoes/chat.md
+      - 'Conferência': administracao/permissoes/conferencia.md
+      - 'Gravação': administracao/permissoes/gravacao.md
+      - 'Grupo Agente': administracao/permissoes/grupoagente.md
+      - 'Pausa Produtiva': administracao/permissoes/pausa-produtiva.md
+      - 'Receptivo': administracao/permissoes/receptivo.md
+    - 'Tabelas Agenda':
+      - 'Tipo Agenda': administracao/tabelas-agenda/tipoagenda.md
+      - 'Tipo Evento': administracao/tabelas-agenda/tipoevento.md
+    - 'Tabelas Contato':
+      - 'Tabelas Contato': administracao/tabelas-contato/index.md
+      - 'Classificação': administracao/tabelas-contato/classificacao.md
+      - 'Endereço': administracao/tabelas-contato/endereco.md
+      - 'Estado': administracao/tabelas-contato/estado.md
+      - 'Importar Cliente': administracao/tabelas-contato/importar-cliente.md
+      - 'Pessoa Contato': administracao/tabelas-contato/pessoa-contato.md
+      - 'Tipo Cliente': administracao/tabelas-contato/tipo-cliente.md
+      - 'Tipo Contato': administracao/tabelas-contato/tipo-contato.md
+  - 'Gerenciamento':
+    - 'Gerenciamento': gerenciamento/index.md
+    - 'Agenda': gerenciamento/agenda.md
+    - 'Campanha': gerenciamento/campanha.md
+    - 'Cliente': gerenciamento/cliente.md
+    - 'Monitoramento': gerenciamento/monitoramento.md
+  - 'Lorentz Supervisor':
+    - 'Lorentz Supervisor': lorentz-supervisor/index.md
+    - 'Controles': lorentz-supervisor/02_controles.md
+    - 'Configurações': lorentz-supervisor/03_configuracoes.md
+    - 'Preditivo': lorentz-supervisor/04_preditivo.md
+    - 'Organograma': lorentz-supervisor/05_organograma.md
+    - 'FAQ': lorentz-supervisor/faq.md
+    - 'Sobre': lorentz-supervisor/sobre.md
+    - 'Privacidade': lorentz-supervisor/privacidade.md
+    - 'Lorentz Server (CTI)':
+      - 'Introdução': lorentz-server/index.md
+      - 'Documentação Técnica': lorentz-server/documentacao-tecnica.md
+      - 'Guia do Usuário': lorentz-server/guia-usuario.md
+      - 'Fluxo de Sistema': lorentz-server/fluxo-sistema.md
+      - 'Entidades': lorentz-server/entidades.md
+      - 'Mapa Mental': lorentz-server/mapa-mental.md
+      - 'API Web Agent': lorentz-server/api-web-agent.md
+    - 'Lorentz Cliente':
+      - 'Introdução': lorentz-cliente/index.md
+      - 'Índice': lorentz-cliente/00-indice.md
+      - 'Visão Geral': lorentz-cliente/01-visao-geral-arquitetura.md
+      - 'Discador Preditivo + 3CX': lorentz-cliente/02-discador-preditivo-ura-3cx.md
+      - 'Configuração (INI)': lorentz-cliente/03-configuracao-ini.md
+      - 'Gravação de Chamadas': lorentz-cliente/04-gravacao-chamadas-internas.md
+
+  - 'Relatórios':
+    - 'Relatórios': relatorios/index.md
+    - 'Chamadas':
+      - 'Índice de Chamadas': relatorios/chamadas/index.md
+      - 'Chamadas Ativas': relatorios/chamadaativa.md
+      - 'Chamadas Receptivas': relatorios/chamadareceptiva.md
+      - 'Ativas Não Qualificadas': relatorios/ativanaoqualifica.md
+      - 'Receptivas Não Qualificadas': relatorios/receptivanaoqualifica.md
+      - 'Perdas': relatorios/perdas.md
+    - 'Atendimentos':
+      - 'Índice de Atendimentos': relatorios/atendimentos/index.md
+      - 'Atendimento': relatorios/atendimento.md
+      - 'Atendimento Setor': relatorios/atendimentosetor.md
+      - 'Gerencial Atendimento': relatorios/gerencialatendimento.md
+      - 'Gravação Atendimento': relatorios/gravacaoatendimento.md
+      - 'Gestão de Agendamento': relatorios/agendaatendimento.md
+    - 'Produtividade':
+      - 'Índice de Produtividade': relatorios/produtividade/index.md
+      - 'Agentes': relatorios/agentes.md
+      - 'Pausas': relatorios/pausas.md
+      - 'Performance': relatorios/performance.md
+      - 'Produtividade (resumo)': relatorios/produtividade.md
+      - 'Satisfação': relatorios/satisfacao.md
+    - 'Qualificação':
+      - 'Índice de Qualificação': relatorios/qualificacao/index.md
+      - 'Qualificação Agentes': relatorios/qualificaagentes.md
+      - 'Qualificação Sintético': relatorios/qualificasintetico.md
+      - 'Qualificação Conversão': relatorios/qualificaconversao.md
+      - 'Qualificação Tags': relatorios/qualificatags.md
