@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lorentz Orbitall × 3CX — Gestão CTI e Call Center</title>
+  <meta name="description" content="Solução Lorentz Orbitall integrada à central 3CX: supervisor, discador preditivo, URA, gravação, relatórios e operador web. Megatronix Telecom.">
+  <meta name="author" content="Megatronix Telecom">
+  <link rel="canonical" href="https://lorentz3cx.com.br/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lorentz3cx.com.br/">
+  <meta property="og:title" content="Lorentz Orbitall × 3CX — Call Center CTI">
+  <meta property="og:description" content="Gestão e monitoramento de call center com integração nativa 3CX: filas, agentes, preditivo e screen pop.">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="theme-color" content="#0a0f1a">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:image" content="https://lorentz3cx.com.br/android-chrome-512x512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b12;
+      --bg-elevated: #0f1624;
+      --bg-card: rgba(18, 26, 42, 0.72);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #e8edf7;
+      --text-muted: #8b9bb8;
+      --accent: #00c896;
+      --accent-glow: rgba(0, 200, 150, 0.35);
+      --blue: #4d8dff;
+      --blue-glow: rgba(77, 141, 255, 0.25);
+      --gold: #d4a853;
+      --radius: 16px;
+      --radius-lg: 24px;
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "Outfit", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+
+    .noise {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .glow-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glow-orb--green {
+      width: 520px; height: 520px;
+      top: -120px; right: -80px;
+      background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+    }
+    .glow-orb--blue {
+      width: 400px; height: 400px;
+      bottom: 10%; left: -100px;
+      background: radial-gradient(circle, var(--blue-glow), transparent 70%);
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 11, 18, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .logo__mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      object-fit: contain;
+      display: block;
+      background: linear-gradient(135deg, #1a2840, #0d1520);
+    }
+    .logo__text { font-weight: 600; font-size: 0.95rem; line-height: 1.2; }
+    .logo__text small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .nav a:not(.btn) {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav a:not(.btn):hover { color: var(--text); }
+    .nav-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn--primary {
+      background: linear-gradient(135deg, var(--accent), #00a67d);
+      color: #042218;
+      box-shadow: 0 4px 24px var(--accent-glow);
+    }
+    .btn--primary:hover { box-shadow: 0 8px 32px var(--accent-glow); }
+    .btn--ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn--ghost:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+
+    /* Hero */
+    .hero {
+      padding: 5rem 0 4rem;
+    }
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.03);
+    }
+    .badge--accent { border-color: rgba(0,200,150,0.35); color: var(--accent); }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 0 0 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero__lead {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 32rem;
+      margin-bottom: 2rem;
+    }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2.5rem; }
+    .hero__stats {
+      display: flex;
+      gap: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat__val {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .stat__label { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* Architecture visual */
+    .arch-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 80px rgba(0,0,0,0.45);
+    }
+    .arch-card__title {
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+    .flow {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .flow__node {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+      font-size: 0.9rem;
+    }
+    .flow__node--highlight {
+      border-color: rgba(0,200,150,0.4);
+      background: rgba(0,200,150,0.08);
+    }
+    .flow__icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      flex-shrink: 0;
+    }
+    .flow__icon--3cx { background: #00c896; color: #042218; }
+    .flow__icon--cti { background: var(--blue); color: #fff; }
+    .flow__icon--app { background: #2a3548; color: var(--text-muted); }
+    .flow__arrow {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      padding: 0.15rem 0;
+    }
+
+    /* Sections */
+    section { padding: 4.5rem 0; }
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 2.5rem;
+    }
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      margin: 0 0 0.75rem;
+    }
+    .section-head p { color: var(--text-muted); margin: 0; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: border-color 0.25s, transform 0.25s var(--ease);
+    }
+    .card:hover {
+      border-color: rgba(255,255,255,0.14);
+      transform: translateY(-2px);
+    }
+    .card__icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: rgba(77,141,255,0.12);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .card h3 { font-size: 1.05rem; margin: 0 0 0.5rem; font-weight: 600; }
+    .card p { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .check-list li {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+    }
+    .check-list li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--border);
+    }
+    .timeline__step {
+      position: relative;
+      padding-bottom: 1.5rem;
+    }
+    .timeline__step::before {
+      content: "";
+      position: absolute;
+      left: -1.65rem;
+      top: 0.35rem;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+    .timeline__step h4 { margin: 0 0 0.35rem; font-size: 0.95rem; }
+    .timeline__step p { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
+
+    .cta-band {
+      background: linear-gradient(135deg, rgba(0,200,150,0.12), rgba(77,141,255,0.08));
+      border: 1px solid rgba(0,200,150,0.25);
+      border-radius: var(--radius-lg);
+      padding: 3rem 2.5rem;
+      text-align: center;
+      margin: 2rem 0;
+    }
+    .cta-band h2 {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      margin: 0 0 0.75rem;
+    }
+    .cta-band p { color: var(--text-muted); max-width: 520px; margin: 0 auto 1.5rem; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .contact-item {
+      text-align: center;
+      padding: 1.25rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+    .contact-item a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .contact-item span { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.35rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0 2.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .footer__row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+    }
+    .footer__links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 1.25rem;
+    }
+    .footer__links a:hover { color: var(--text); }
+    .footer__credit {
+      text-align: center;
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .footer__credit a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer__credit a:hover { color: var(--accent); }
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 900px) {
+      .hero__grid, .split, .grid-3, .contact-grid { grid-template-columns: 1fr; }
+      .nav { display: none; }
+      .nav.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0; right: 0;
+        background: var(--bg-elevated);
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-toggle { display: block; }
+      .hero { padding-top: 3rem; }
+      .hero__stats { flex-wrap: wrap; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="glow-orb glow-orb--green" aria-hidden="true"></div>
+  <div class="glow-orb glow-orb--blue" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="wrap header__inner">
+      <a class="logo" href="#top">
+        <img class="logo__mark" src="lorentz.ico" alt="" width="40" height="40">
+        <span class="logo__text">
+          Lorentz Orbitall
+          <small>Integração 3CX</small>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Menu" id="navToggle">☰</button>
+      <nav class="nav" id="nav">
+        <a href="#integracao">Integração</a>
+        <a href="#modulos">Módulos</a>
+        <a href="#preditivo">Preditivo</a>
+        <a href="#contato" class="btn btn--primary">Solicitar demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero__grid">
+        <div class="reveal">
+          <div class="badge-row">
+            <span class="badge badge--accent">3CX Certified Stack</span>
+            <span class="badge">CTI · URA · Preditivo</span>
+            <span class="badge">Megatronix Telecom</span>
+          </div>
+          <h1>Gestão de call center <em>nativa</em> para sua central 3CX</h1>
+          <p class="hero__lead">
+            Lorentz Orbitall unifica supervisor, servidor CTI, operador e discador preditivo
+            com monitoramento de agentes, filas, gravação e relatórios — sem substituir sua PABX na nuvem.
+          </p>
+          <div class="hero__actions">
+            <a href="#contato" class="btn btn--primary">Falar com especialista</a>
+            <a href="https://lorentzdocs.orbitall.net.br/" class="btn btn--ghost" rel="noopener">Documentação técnica</a>
+          </div>
+          <div class="hero__stats">
+            <div>
+              <div class="stat__val">CTI</div>
+              <div class="stat__label">Filas, agentes e abandonos</div>
+            </div>
+            <div>
+              <div class="stat__val">3CX</div>
+              <div class="stat__label">Login ramal e monitor SIP</div>
+            </div>
+            <div>
+              <div class="stat__val">ERP</div>
+              <div class="stat__label">Screen pop e integração</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-card reveal" style="transition-delay: 0.15s">
+          <div class="arch-card__title">Arquitetura integrada</div>
+          <div class="flow">
+            <div class="flow__node flow__node--highlight">
+              <span class="flow__icon flow__icon--3cx">3CX</span>
+              <span><strong>Central 3CX</strong><br><small style="color:var(--text-muted)">PABX nuvem · SIP · WebRTC</small></span>
+            </div>
+            <div class="flow__arrow">↕ SIP / API / banco 3CX</div>
+            <div class="flow__node">
+              <span class="flow__icon flow__icon--cti">CTI</span>
+              <span><strong>Lorentz Server</strong><br><small style="color:var(--text-muted)">Distribuição · AMI · Phoenix</small></span>
+            </div>
+            <div class="flow__arrow">↕ TCP 3000 / 5000</div>
+            <div class="flow__node">
+              <span class="flow__icon flow__icon--app">SV</span>
+              <span><strong>Lorentz Supervisor</strong><br><small style="color:var(--text-muted)">Gestão · relatórios · campanhas</small></span>
+            </div>
+            <div class="flow__node">
+              <span class="flow__icon flow__icon--app">OP</span>
+              <span><strong>Lorentz Cliente / Web</strong><br><small style="color:var(--text-muted)">Softphone · screen pop · qualificação</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="integracao" class="wrap reveal">
+      <div class="section-head">
+        <h2>Integração 3CX sem ruptura</h2>
+        <p>
+          A central continua sendo sua fonte de voz. Lorentz adiciona camada CTI completa:
+          visibilidade de ramais logados, filas, produtividade e discagem inteligente com URA.
+        </p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card__icon">◎</div>
+          <h3>Monitor 3CX</h3>
+          <p>Supervisor consulta agentes logados na central via integração nativa — painel unificado com CTI Lorentz.</p>
+        </article>
+        <article class="card">
+          <div class="card__icon">⌁</div>
+          <h3>Login automático de ramal</h3>
+          <p>Operador registra no Lorentz Cliente com modo 3CX: FQDN da central e credenciais SIP alinhadas ao PBX.</p>
+        </article>
+        <article class="card">
+          <div class="card__icon">⧉</div>
+          <h3>Gravação e auditoria</h3>
+          <p>Chamadas gravadas para treinamento, compliance e revisão de qualidade pelo supervisor.</p>
+        </article>
+        <article class="card">
+          <div class="card__icon">◈</div>
+          <h3>Filas e abandonos</h3>
+          <p>Tempos de espera, perdas e redistribuição por grupo — métricas que a 3CX sozinha não entrega ao gestor.</p>
+        </article>
+        <article class="card">
+          <div class="card__icon">↯</div>
+          <h3>Discador preditivo</h3>
+          <p>Campanhas automáticas com URA de validação (CPF) e transferência direta ao operador com dados na tela.</p>
+        </article>
+        <article class="card">
+          <div class="card__icon">⚙</div>
+          <h3>Operador Web</h3>
+          <p>Softphone WebRTC embutido no Supervisor — operação no browser com a mesma stack CTI.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="modulos" class="wrap reveal">
+      <div class="split">
+        <div>
+          <div class="section-head">
+            <h2>Ecossistema Lorentz Orbitall</h2>
+            <p>Baseado na documentação oficial do produto — módulos que sua operação 3CX pode ativar gradualmente.</p>
+          </div>
+          <ul class="check-list">
+            <li>Administração: agentes, ramais, grupos, qualificação e scripts</li>
+            <li>Gerenciamento: campanhas, agenda, clientes e monitoramento ao vivo</li>
+            <li>Relatórios: produtividade, atendimentos, chamadas ativas/receptivas</li>
+            <li>Lorentz Server: entidades CTI, API Web Agent, fluxo de eventos</li>
+            <li>URA Lorentz: tronco SIP na 3CX para preditivo com validação DTMF</li>
+            <li>Portal Orbitall: hub de apps, licença e diagnóstico (stack VPS)</li>
+          </ul>
+        </div>
+        <div class="arch-card">
+          <div class="arch-card__title">Opções de arquitetura 3CX</div>
+          <div class="timeline">
+            <div class="timeline__step">
+              <h4>Opção A — URA + tronco SIP (recomendada)</h4>
+              <p>URA Lorentz origina campanha via SIP na 3CX; CPF na URA; transferência ao operador.</p>
+            </div>
+            <div class="timeline__step">
+              <h4>Opção B — 3CX nativo</h4>
+              <p>Campanha na central; preditivo avançado via Lorentz Phoenix.</p>
+            </div>
+            <div class="timeline__step">
+              <h4>Opção C — API externa</h4>
+              <p>CTI origina via API 3CX com controle total do ritmo de discagem.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="preditivo" class="wrap reveal">
+      <div class="section-head">
+        <h2>Fluxo preditivo com URA e screen pop</h2>
+        <p>Do contato discado até a ficha do cliente no ERP — integração pensada para operações de alto volume.</p>
+      </div>
+      <div class="split">
+        <div class="timeline">
+          <div class="timeline__step">
+            <h4>1. Campanha dispara</h4>
+            <p>Lista de contatos → tronco SIP → 3CX</p>
+          </div>
+          <div class="timeline__step">
+            <h4>2. URA valida CPF</h4>
+            <p>DTMF + dígitos verificadores na árvore de voz</p>
+          </div>
+          <div class="timeline__step">
+            <h4>3. Transferência direta</h4>
+            <p>Sem fila extra — operador recebe com telefone e CPF</p>
+          </div>
+          <div class="timeline__step">
+            <h4>4. Screen pop ERP</h4>
+            <p>URL parametrizada abre ficha no navegador do operador</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Parâmetros típicos (Cliente Lorentz)</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">Configuração documentada para modo 3CX e Phoenix:</p>
+          <ul class="check-list">
+            <li>Servidor CTI e porta Phoenix (5000 / 3001)</li>
+            <li>Modo 3CX e FQDN da central</li>
+            <li>Ramal URA para transferências</li>
+            <li>URL de integração ERP (cpf, fone, campanha)</li>
+            <li>Atendimento automático no preditivo</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap reveal">
+      <div class="cta-band">
+        <h2>Implante Lorentz na sua operação 3CX</h2>
+        <p>
+          Homologação em lab, stack Docker VPS ou nuvem Orbitall.
+          Suporte Megatronix do projeto à produção.
+        </p>
+        <a href="#contato" class="btn btn--primary">Agendar demonstração</a>
+      </div>
+    </section>
+
+    <section id="contato" class="wrap reveal">
+      <div class="section-head" style="text-align:center; max-width:100%;">
+        <h2>Contato comercial e técnico</h2>
+        <p>Megatronix Telecom — Lorentz Orbitall · lorentz3cx.com.br</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <span>Telefone</span>
+          <a href="tel:+551130215561">(11) 3021-5561</a>
+        </div>
+        <div class="contact-item">
+          <span>Celular / WhatsApp</span>
+          <a href="tel:+5511982239345">(11) 9 8223-9345</a>
+        </div>
+        <div class="contact-item">
+          <span>E-mail</span>
+          <a href="mailto:nilson@megatronix.com.br">nilson@megatronix.com.br</a>
+        </div>
+      </div>
+      <p style="text-align:center; margin-top:2rem; font-size:0.9rem; color:var(--text-muted);">
+        Nilson · Megatronix ·
+        <a href="https://www.megatronix.com.br" style="color:var(--accent)" rel="noopener">megatronix.com.br</a> ·
+        <a href="https://orbitall.net.br" style="color:var(--accent)" rel="noopener">orbitall.net.br</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer__row">
+        <span>© 2019–2026 Megatronix Telecom. Lorentz Orbitall.</span>
+        <div class="footer__links">
+          <a href="https://lorentz3cx.com.br">lorentz3cx.com.br</a>
+          <a href="https://lorentzdocs.orbitall.net.br/" rel="noopener">Docs</a>
+          <a href="https://www.instagram.com/megatronixoficial/" rel="noopener">Instagram</a>
+        </div>
+      </div>
+      <p class="footer__credit">
+        Desenvolvido por <a href="https://www.artesdosul.com/" rel="noopener" target="_blank">@artesdosul</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var nav = document.getElementById("nav");
+      var toggle = document.getElementById("navToggle");
+      if (toggle && nav) {
+        toggle.addEventListener("click", function () {
+          nav.classList.toggle("open");
+        });
+      }
+
+      var reveals = document.querySelectorAll(".reveal");
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add("visible");
+            observer.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      reveals.forEach(function (el) { observer.observe(el); });
+
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener("click", function () {
+          if (nav) nav.classList.remove("open");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -9,16 +9,16 @@ repo_url: https://github.com/megatronix-lorentz/supervisor3cx/
 
 # Configuration
 theme:
-  name: material # mkdocs 
+  name: material # mkdocs
   custom_dir: overrides
-  #custom_dir: material/overrides  
+  #custom_dir: material/overrides
   logo: lorentz.png
   features:
     # - announce.dismiss
     - content.code.annotate
     # - content.tabs.link
     - content.tooltips
-    - content.code.copy 
+    - content.code.copy
     # - header.autohide
     - navigation.expand
     - navigation.indexes
@@ -113,7 +113,7 @@ extra_css:
 extra_javascript:
   - assets/style.js
 
-extra: # Footer 
+extra: # Footer
   social:
     - icon: fontawesome/brands/adn
       link: https://orbitall.net.br/
@@ -121,8 +121,11 @@ extra: # Footer
       link: https://www.facebook.com/nps.mega
     - icon: fontawesome/brands/instagram
       link: https://www.instagram.com/megatronixoficial/
-#    - icon: fontawesome/brands/twitter
-#      link: https://twitter.com/araguaci
+    - icon: fontawesome/solid/globe
+      link: https://artesdosul.com
+    - icon: fontawesome/solid/headset
+      link: https://omnichannel.orbitall.app/suporte
+      name: Abrir suporte
 #    - icon: fontawesome/brands/github
 #      link: https://github.com/araguaci
 
@@ -132,12 +135,12 @@ plugins:
       minify_html: true
   #- git-revision-date-localized:
   #    enable_creation_date: true
-  #    type: datetime 
+  #    type: datetime
   - search:
       lang: pt
 #  - pdf-export:
 #        verbose: true
-#        media_type: print 
+#        media_type: print
 #        combined: true
 #        theme_handler_path: theme-handler/cinder.py
 
@@ -249,3 +252,4 @@ nav:
       - 'Qualificação Sintético': relatorios/qualificasintetico.md
       - 'Qualificação Conversão': relatorios/qualificaconversao.md
       - 'Qualificação Tags': relatorios/qualificatags.md
+  - Suporte: https://omnichannel.orbitall.app/suporte

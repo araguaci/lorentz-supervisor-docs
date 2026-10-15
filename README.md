@@ -51,6 +51,7 @@ mkdocs -h
 
 ## Deploy
 
+- **Landing comercial 3CX:** `landing/lorentz3cx/` → domínio **https://lorentz3cx.com.br** (estático, sem MkDocs). Ver [landing/lorentz3cx/README.md](landing/lorentz3cx/README.md).
 - **CI:** [.github/workflows/docs.yml](.github/workflows/docs.yml) builda com `mkdocs build` ao alterar `docs/**` ou `mkdocs.yml`, e publica o artefato `site` na Vercel (`VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`).
 - **Local:** `publish.ps1` faz commit/push manual do diretório `public` gerado.
 - Repositório do produto (Lorentz Supervisor / supervisor3cx): https://github.com/megatronix-lorentz/supervisor3cx/
@@ -79,9 +80,9 @@ Veja [requirements.txt](requirements.txt) para a lista completa de dependências
 ```
 mkdocs.yml          # configuração principal (nav, tema, plugins)
 docs/                # páginas em Markdown
-    index.md          # página inicial
-    images/           # imagens
-    assets/            # style.css / style.js
+landing/lorentz3cx/  # landing autônoma lorentz3cx.com.br (HTML estático)
+    index.html
+    README.md
 overrides/           # customizações do tema (material/overrides)
 tools/               # scripts de auditoria e manutenção
 ```

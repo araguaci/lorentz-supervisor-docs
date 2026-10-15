@@ -16,8 +16,8 @@ hide:
         <img src="images/megatronix_logo.png" alt="Megatronix" height="73"/>
     </a>
     <img src="images/espaco.png" alt="" width="80"/>
-    <a href="https://wyntech.com.br/">
-        <img src="images/logo-wyntech-positivo.png" alt="Wyntech Solution" height="73"/>
+    <a href="https://orbitall.net.br/">
+        <img src="images/lorentz-orbitall-logo.png" alt="Lorentz Orbitall" height="73"/>
     </a>
 </div>
 
@@ -26,6 +26,8 @@ Lorentz Orbitall, o seu programa CTI de Gestão para Call Center.
 A Gestão de CTI esta integrada com a Gravação das Ligações Telefônicas, que são utilizadas tanto na proteção cliente/atendente, bem como em treinamentos ministrados pelos Supervisores, visando a melhoria de performance e redução nos tempos de atendimento e aumento de qualidade.
 
 Solução contempla prospecção integrada com a Gestão de Call Center e discagem automática, o que gera alta produtividade.
+
+[:material-lifebuoy: Abrir suporte](https://omnichannel.orbitall.app/suporte){ .md-button .md-button--primary }
 
 === ":fontawesome-solid-user: Lorentz Supervisor"
 
