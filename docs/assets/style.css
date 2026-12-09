@@ -7182,9 +7182,16 @@ html.lorentz-embed .md-header,
 html.lorentz-embed .md-tabs,
 html.lorentz-embed .md-footer,
 html.lorentz-embed .md-sidebar--primary,
-html.lorentz-embed .md-sidebar--secondary,
-html.lorentz-embed .md-announce {
+html.lorentz-embed .md-banner,
+html.lorentz-embed [data-md-component="announce"] {
   display: none !important;
+}
+html.lorentz-embed .md-sidebar--secondary {
+  display: block !important;
+  top: 0.4rem !important;
+  height: auto !important;
+  max-height: calc(100vh - 0.8rem);
+  overflow: auto;
 }
 html.lorentz-embed .md-main__inner,
 html.lorentz-embed .md-content {
@@ -7201,4 +7208,26 @@ html.lorentz-embed .md-typeset__scrollwrap,
 html.lorentz-embed .md-typeset__table {
   display: block;
   overflow-x: auto;
+}
+html.lorentz-embed .lorentz-embed-nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  margin: 0 0 1rem;
+  padding: 0.35rem 0 0.55rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest, rgba(0, 0, 0, 0.12));
+  background: var(--md-default-bg-color, #fff);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+html.lorentz-embed .lorentz-embed-nav a {
+  color: #00719e;
+  text-decoration: none;
+}
+html.lorentz-embed .lorentz-embed-nav a[aria-current="page"] {
+  color: var(--md-typeset-color, #1a1a1a);
+  font-weight: 700;
 }
