@@ -66,7 +66,11 @@ A gravação de internas utiliza o mesmo motor configurado para gravações norm
 
 ## 6. Onde ficam os arquivos
 
-Os arquivos de gravação de chamadas internas seguem o mesmo caminho das demais gravações:
+A ligação de serviço usa o número do atendimento, com 8 dígitos: `00150261.wav`.
+
+A interna não recebe esse número. Com a gravação de internas ligada, o arquivo leva o dia e a hora (`ddHHmmss`). No dia 9, às 15:24:45, o nome é `09152445.wav`. No dia 10, o mesmo relógio vira `10152445.wav`.
+
+Os dois seguem o mesmo caminho:
 
 1. Gravados localmente na pasta do aplicativo (`Ligacoes\`)
 2. Convertidos para MP3 automaticamente

@@ -5,7 +5,7 @@ description: Parâmetros de configuração local do Lorentz Cliente e tela de pa
 
 # Configuração — Lorentz Cliente
 
-O aplicativo armazena suas configurações em um arquivo `.ini` localizado na mesma pasta do executável. As configurações podem ser alteradas pela **tela de Parâmetros** (acessível pelo ícone de engrenagem na tela de login ou pelo botão de configuração na tela principal).
+O aplicativo guarda a configuração em `Cliente Lorentz.ini`, na mesma pasta do executável. A **tela de Parâmetros** (engrenagem no login ou na tela principal) grava esse arquivo. O botão de ajuda dessa tela abre esta página no Edge embutido, no endereço com `?embed=1`, para a página caber na janela de 1024×800.
 
 ---
 
@@ -60,25 +60,73 @@ Seção **"PABX"** na tela de parâmetros:
 
 ---
 
-## 4. Integração com CRM / ERP (Screen Pop)
+## 4. Integração com CRM / ERP e campanha
 
-Seção **"Transferência de Tela"** na tela de parâmetros:
+Seção **"Transferência de Tela"** na tela de parâmetros. Os botões `tcp`, `url`, `txt`, `db` e `api` escolhem como a ficha e a campanha chegam ao posto.
 
-| Configuração | Descrição | Padrão |
-|-------------|-----------|--------|
-| **Tipo de integração** | Método: TCP/IP, URL (navegador), Texto ou Banco de dados | TCP/IP |
-| **URL de integração** | URL base para screen pop (ex: `http://erp.empresa.com/ficha`) | — |
-| **Módulo web** | Módulo web a carregar no painel integrado | — |
-| **Navegador** | Caminho para navegador externo (Chrome, etc.) | — |
-| **Usar host para integração** | Envia dados pelo host em vez de URL | Não |
-| **Abrir em Linux** | Abre navegador compatível com Linux/Wine | Não |
-| **Integra ativas** | Abre screen pop em chamadas ativas (feitas pelo operador) | Sim |
-| **Integra receptivas** | Abre screen pop em chamadas receptivas (recebidas) | Sim |
-| **Integra campanha** | Abre screen pop em chamadas de campanha | Sim |
-| **CTI** | Ativa integração CTI com aplicativo externo | Não |
-| **POP-UP Contato Entrante** | Exibe pop-up com informações da chamada recebida | Não |
-| **POP-UP de Power Dialing** | Exibe pop-up com informações da discagem preditiva | Sim |
-| **Saída MP3** | Exporta gravações em formato MP3 | Não |
+| Botão | Chave no INI | O que faz |
+|-------|----------------|-----------|
+| **tcp** | `TipoIntegracao=0` | Screen pop por TCP na porta de integração |
+| **url** | `TipoIntegracao=1` | Abre a ficha no navegador, a partir de `URLIntegracao` |
+| **txt** | `TipoIntegracao=2` | Lê o próximo contato de um arquivo texto |
+| **db** | `TipoIntegracao=3` | Lê o contato no banco |
+| **api** | `CampanhaApi=1` | Busca o próximo contato na API do Supervisor |
+
+`CampanhaApi` vale `0` quando outro botão está marcado. O botão **api** não substitui o screen pop da chamada: ele troca só a origem da campanha de Power Dialing.
+
+| Configuração | Chave | Descrição | Padrão |
+|-------------|-------|-----------|--------|
+| **URL de integração** | `URLIntegracao` | Endereço da ficha (ex.: `http://erp.empresa.com/ficha`) | — |
+| **Módulo web** | `ModuloWEB` | URL do Supervisor. A campanha por API sai daqui | — |
+| **Navegador** | — | Caminho de um navegador externo | — |
+| **Usar host para integração** | `IntegraHost` | Envia os dados pelo host | Não |
+| **Abrir em Linux** | `Linux` | Abre navegador compatível com Linux/Wine | Não |
+| **Integra ativas** | `IntegraAtivas` | Screen pop nas chamadas feitas pelo operador | Sim |
+| **Integra receptivas** | `IntegraReceptivas` | Screen pop nas chamadas recebidas | Sim |
+| **Integra campanha** | `IntegraCampanha` | Screen pop nas chamadas de campanha | Sim |
+| **CTI** | — | Integração CTI com aplicativo externo | Não |
+| **POP-UP Contato Entrante** | `PopUP` | Pop-up com os dados da chamada recebida | Não |
+| **POP-UP de Power Dialing** | — | Pop-up da discagem preditiva | Sim |
+| **Saída MP3** | — | Exporta a gravação em MP3 | Não |
+
+### Campanha pela API do Supervisor
+
+Com **api** marcado, o posto livre consulta o Supervisor em vez de `WEB_VerInformacao`. O endereço é o **Módulo web** mais a rota da API:
+
+```text
+{ModuloWEB}/api/?endpoint=web_agent&sub=power-dialing&cod_agente={CodAgente}&cod_grupo={CodGrupo}
+```
+
+Exemplo, agente 15 do grupo 1, Supervisor em `https://supervisor.orbitall.app`:
+
+```text
+GET https://supervisor.orbitall.app/api/?endpoint=web_agent&sub=power-dialing&cod_agente=15&cod_grupo=1
+```
+
+A chamada usa o cookie da sessão do Supervisor já aberto no posto. O cliente procura no JSON as chaves `telefone`, `contato` e `campanha`. O endpoint monta este objeto:
+
+```json
+{
+  "success": true,
+  "available": true,
+  "cod_agente": 15,
+  "cod_grupo": 1,
+  "campanha": "Cobrança",
+  "contato": "Maria Souza",
+  "telefone": "11988887777"
+}
+```
+
+Sem `telefone`, ou com o mesmo número da última discagem, o posto não disca de novo. `ModuloWEB` vazio também não consulta a API.
+
+Trecho do INI para esse modo:
+
+```ini
+[Parametros]
+CampanhaApi=1
+ModuloWEB=https://supervisor.orbitall.app
+PowerDialing=1
+```
 
 ---
 
@@ -161,6 +209,8 @@ Seção **"Dispositivo de Gravação de Chamadas"** na tela de parâmetros:
 | **Desativar** | Desativa a gravação |
 | **Gravador** | Modo gravador — grava todas as chamadas, inclusive sem serviço |
 
+O nome do arquivo é só o atendimento, com 8 dígitos: `00150261.wav`. Chamada interna, com a gravação de internas ligada no servidor e número de 3 a 6 dígitos, usa dia e hora (`ddHHmmss`): `09152445.wav` no dia 9 às 15:24:45. O mesmo horário em outro dia não reaproveita o arquivo. O detalhe está em [Gravação de chamadas internas](04-gravacao-chamadas-internas.md).
+
 ### Destino da gravação
 
 | Opção | Descrição |
@@ -179,7 +229,7 @@ Lista de dispositivos de áudio disponíveis para captura (microfone, linha de e
 | Configuração | Descrição | Padrão |
 |-------------|-----------|--------|
 | **Servidor SQL** | Endereço do servidor SQL Server | 127.0.0.1 |
-| **Banco de dados** | Nome do banco de dados | Lorentz_CTI |
+| **Banco de dados** | Nome do banco de dados | LorentzCTI |
 | **Usuário SQL** | Usuário do banco de dados | sa |
 | **Senha SQL** | Senha do banco (armazenada criptografada) | — |
 | **Driver SQL** | Driver ODBC | {SQL Server} |
@@ -227,10 +277,12 @@ SIPPorta=5060
 SIPSenha=********
 SIP3CX=1
 
-; URA e integração
+; URA, ficha e campanha pela API do Supervisor
 URA=900
 URLIntegracao=http://erp.empresa.com.br/ficha
 TipoIntegracao=1
+CampanhaApi=1
+ModuloWEB=https://supervisor.empresa.com.br
 
 ; Comportamento
 AtendimentoAutomatico=1
@@ -239,4 +291,4 @@ SempreVisivel=0
 PrimeiroPlano=1
 ```
 
-*Última atualização: Junho 2025*
+*Última atualização: dezembro de 2026*

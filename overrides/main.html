@@ -3,6 +3,11 @@
 -#}
 {% extends "base.html" %}
 {% block extrahead %}
+  <script>
+    if ((location.search || "").indexOf("embed=1") !== -1) {
+      document.documentElement.classList.add("lorentz-embed");
+    }
+  </script>
   <link rel="stylesheet" href="{{ 'assets/stylesheets/custom.min.css' | url }}">
 {% endblock %}
 {% block announce %}

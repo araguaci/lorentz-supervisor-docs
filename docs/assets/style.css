@@ -7176,3 +7176,29 @@ img[alt$="><"] {
     float: none!important;
     margin: 5px;
 }
+
+/* Ajuda do Lorentz Cliente no Edge embutido (?embed=1) */
+html.lorentz-embed .md-header,
+html.lorentz-embed .md-tabs,
+html.lorentz-embed .md-footer,
+html.lorentz-embed .md-sidebar--primary,
+html.lorentz-embed .md-sidebar--secondary,
+html.lorentz-embed .md-announce {
+  display: none !important;
+}
+html.lorentz-embed .md-main__inner,
+html.lorentz-embed .md-content {
+  margin: 0 !important;
+  max-width: none !important;
+}
+html.lorentz-embed .md-content__inner {
+  margin: 0.6rem 1rem 2rem;
+}
+html.lorentz-embed p {
+  text-indent: 0;
+}
+html.lorentz-embed .md-typeset__scrollwrap,
+html.lorentz-embed .md-typeset__table {
+  display: block;
+  overflow-x: auto;
+}
